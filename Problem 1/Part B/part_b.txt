@@ -1,0 +1,41 @@
+=====================================================================
+Problem 1(b): Co-occurring Word Matrix — PAIRS Approach
+=====================================================================
+
+COMPILATION (run from Part B folder in WSL/Bash):
+--------------------------------------
+    export HADOOP_CLASSPATH=$(hadoop classpath)
+    mkdir -p classes jars logs
+    # Using source/target 1.8 to compile for Hadoop's older Java runtime
+    javac -source 1.8 -target 1.8 -cp "$HADOOP_CLASSPATH" -d classes PairsCooccurrence.java 2>&1 | tee logs/compile.log
+    jar -cvf jars/pairscooccurrence.jar -C classes/ . 2>&1 | tee logs/jar.log
+
+PREREQUISITE:
+    top50words.txt must already be present locally from Part A:
+    ls ../Part\ A/top50words.txt
+
+RUN FOR d = 1, 2, 3, 4 (Local Mode):
+-------------------------
+    for d in 1 2 3 4; do
+        rm -rf output_1b_d${d} 2>/dev/null
+
+        echo "=== Running d=${d} ===" | tee -a logs/run_d${d}.log
+        { time hadoop jar jars/pairscooccurrence.jar PairsCooccurrence \
+            ../../Wikipedia-EN-20120601_ARTICLES/Wikipedia-EN-20120601_ARTICLES \
+            output_1b_d${d} \
+            ${d} \
+            ../Part\ A/top50words.txt ; } 2>&1 | tee -a logs/run_d${d}.log
+
+        echo "=== Output sample for d=${d} ===" | tee -a logs/run_d${d}.log
+        cat output_1b_d${d}/part-r-00000 | head -20 | tee -a logs/run_d${d}.log
+    done
+
+OUTPUT FORMAT:
+    WORD_I<TAB>WORD_J<TAB>COUNT
+
+RUNTIME TABLE (fill after running):
+    d=1: ___ sec
+    d=2: ___ sec
+    d=3: ___ sec
+    d=4: ___ sec
+=====================================================================

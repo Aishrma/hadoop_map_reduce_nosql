@@ -1,0 +1,4 @@
+added manifest
+adding: TopFreqWords$IntSumReducer.class(in = 1783) (out= 771)(deflated 56%)
+adding: TopFreqWords$TokenizerMapper.class(in = 3861) (out= 1852)(deflated 52%)
+adding: TopFreqWords.class(in = 2189) (out= 1223)(deflated 44%)

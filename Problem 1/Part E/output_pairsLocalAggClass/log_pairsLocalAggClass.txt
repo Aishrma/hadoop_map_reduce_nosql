@@ -1,0 +1,28 @@
+aaryan@Aaryans-MacBook-Air Part C % cd "/Users/aaryan/Downloads/Assignment 2/problem_1/Part E"
+chmod +x run_PairsLocalAggClass.sh
+./run_PairsLocalAggClass.sh
+added manifest
+adding: PairsLocalAggClass$IntSumReducer.class(in = 1812) (out= 782)(deflated 56%)
+adding: PairsLocalAggClass$PairsMapClassMapper.class(in = 5980) (out= 2735)(deflated 54%)
+adding: PairsLocalAggClass.class(in = 2770) (out= 1462)(deflated 47%)
+adding: PairsLocalAggFunction$IntSumReducer.class(in = 1821) (out= 787)(deflated 56%)
+adding: PairsLocalAggFunction$PairsMapFnMapper.class(in = 5922) (out= 2720)(deflated 54%)
+adding: PairsLocalAggFunction.class(in = 2782) (out= 1463)(deflated 47%)
+adding: StripesLocalAggClass$StripesMapClassMapper.class(in = 6512) (out= 2926)(deflated 55%)
+adding: StripesLocalAggClass$StripesReducer.class(in = 3762) (out= 1578)(deflated 58%)
+adding: StripesLocalAggClass.class(in = 2876) (out= 1499)(deflated 47%)
+adding: StripesLocalAggFunction$StripesCombiner.class(in = 3272) (out= 1376)(deflated 57%)
+adding: StripesLocalAggFunction$StripesMapFnMapper.class(in = 6355) (out= 2889)(deflated 54%)
+adding: StripesLocalAggFunction$StripesReducer.class(in = 3771) (out= 1580)(deflated 58%)
+adding: StripesLocalAggFunction.class(in = 3000) (out= 1555)(deflated 48%)
+Starting PairsLocalAggClass for d=1...
+Finished PairsLocalAggClass for d=1.
+Starting PairsLocalAggClass for d=2...
+Finished PairsLocalAggClass for d=2.
+Starting PairsLocalAggClass for d=3...
+Finished PairsLocalAggClass for d=3.
+Starting PairsLocalAggClass for d=4...
+Finished PairsLocalAggClass for d=4.
+./run_PairsLocalAggClass.sh: line 26: syntax error near unexpected token `$CLASS'
+./run_PairsLocalAggClass.sh: line 26: `    echo "Finished $CLASS for d=$d. Full log saved to $FULL_LOG"'
+aaryan@Aaryans-MacBook-Air Part E % 

@@ -1,0 +1,40 @@
+=====================================================================
+Problem 1(a): Top 50 Most Frequently Occurring Non-Stop Words
+=====================================================================
+
+COMPILATION (run from Part A folder):
+--------------------------------------
+    export HADOOP_CLASSPATH=$(hadoop classpath)
+    mkdir -p classes jars logs
+    javac -cp $HADOOP_CLASSPATH -d classes TopFreqWords.java 2>&1 | tee logs/compile.log
+    jar -cvf jars/topfreqwords.jar -C classes/ . 2>&1 | tee logs/jar.log
+
+HDFS SETUP (only needed once):
+-------------------------------
+    ASS2_DIR="/mnt/c/Users/Aishwarya Sharma/Desktop/College Work/Semester 6/NoSql/Ass2"
+
+    hdfs dfs -mkdir -p /user/hadoop/wikipedia/input
+    hdfs dfs -put "$ASS2_DIR/Wikipedia-EN-20120601_ARTICLES/Wikipedia-EN-20120601_ARTICLES/"*.txt /user/hadoop/wikipedia/input/
+    hdfs dfs -put "$ASS2_DIR/stopwords.txt" /user/hadoop/
+
+RUN THE JOB:
+-------------
+    hdfs dfs -rm -r /user/hadoop/output_1a 2>/dev/null
+
+    hadoop jar jars/topfreqwords.jar TopFreqWords \
+        /user/hadoop/wikipedia/input \
+        /user/hadoop/output_1a \
+        -skipstopwords /user/hadoop/stopwords.txt 2>&1 | tee logs/run.log
+
+EXTRACT TOP 50:
+----------------
+    hdfs dfs -cat /user/hadoop/output_1a/part-r-00000 \
+        | sort -t$'\t' -k2 -rn \
+        | head -50 \
+        | tee top50words.txt | tee logs/top50.log
+
+    hdfs dfs -put -f top50words.txt /user/hadoop/
+
+OUTPUT FORMAT:
+    WORD<TAB>COUNT  (sorted descending by count, top 50 lines)
+=====================================================================

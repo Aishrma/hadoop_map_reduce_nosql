@@ -1,0 +1,7 @@
+========================================
+Running Class: PairsLocalAggClass
+========================================
+Total runtime for d=1: 306811 ms (306.811 seconds)
+Total runtime for d=2: 346700 ms (346.7 seconds)
+Total runtime for d=3: 315374 ms (315.374 seconds)
+Total runtime for d=4: 322647 ms (322.647 seconds)

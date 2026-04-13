@@ -1,0 +1,4 @@
+1b_d1 -> 20minutes 42 seconds
+1b_d2 -> 32 minutes 18 seconds
+1b_d3 -> 16 minutes 43 seconds
+1b_d4 -> 16 minutes 1 seconds

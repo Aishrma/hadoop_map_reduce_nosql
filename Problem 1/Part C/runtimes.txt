@@ -1,0 +1,4 @@
+Total runtime for d=1: 286989 ms (286.989 seconds)
+Total runtime for d=2: 348757 ms (348.757 seconds)
+Total runtime for d=3: 330070 ms (330.07 seconds)
+Total runtime for d=4: 351010 ms (351.01 seconds)

@@ -1,0 +1,96 @@
+=====================================================================
+Problem 1e: Local Aggregations — Pairs & Stripes Variants
+=====================================================================
+
+OVERVIEW:
+---------
+Four programs implement local aggregation strategies, comparing:
+  - Map-CLASS level: accumulate across all map() calls, flush in cleanup()
+  - Map-FUNCTION level: aggregate within each individual map() invocation
+
+Each strategy is applied to both Pairs and Stripes approaches.
+
+PROGRAMS AND THEIR STRATEGIES:
+-------------------------------
+1. PairsLocalAggClass.java
+   - Pairs approach, Map-CLASS level aggregation
+   - HashMap<pairKey, count> instance variable accumulates all map() calls
+   - Emits once per unique pair per mapper task (in cleanup())
+   - MOST aggressive in-mapper reduction; may use significant heap memory
+
+2. PairsLocalAggFunction.java
+   - Pairs approach, Map-FUNCTION level aggregation
+   - Fresh HashMap per map() call, aggregates pairs within a single line
+   - Emits once per unique pair per line
+   - Moderate reduction; bounded memory per call
+
+3. StripesLocalAggClass.java
+   - Stripes approach, Map-CLASS level aggregation
+   - Nested HashMap<pivot, HashMap<neighbor, count>> across all map() calls
+   - Emits one MapWritable per pivot in cleanup()
+   - Most data reduction for stripes; highest memory pressure
+
+4. StripesLocalAggFunction.java
+   - Stripes approach, Map-FUNCTION level aggregation
+   - Local HashMap per map() call; emits one MapWritable per pivot per line
+   - Also uses an external combiner for additional local merging
+
+COMPILATION:
+------------
+cd problem1/
+mkdir -p classes
+javac -cp $(hadoop classpath) -d classes \
+    PairsLocalAggClass.java PairsLocalAggFunction.java \
+    StripesLocalAggClass.java StripesLocalAggFunction.java
+
+jar -cvf pairs_class_agg.jar    -C classes/ PairsLocalAggClass.class
+jar -cvf pairs_fn_agg.jar       -C classes/ PairsLocalAggFunction.class
+jar -cvf stripes_class_agg.jar  -C classes/ StripesLocalAggClass.class
+jar -cvf stripes_fn_agg.jar     -C classes/ StripesLocalAggFunction.class
+
+Or use build.sh (compiles everything, creates individual JARs).
+
+STEPS TO RUN (example for d=1; repeat for d=2,3,4):
+----------------------------------------------------
+# Pairs — Map-Class aggregation
+hadoop jar pairs_class_agg.jar PairsLocalAggClass \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1e_pairs_class_d1 \
+    1 /user/hadoop/top50words.txt
+
+# Pairs — Map-Function aggregation
+hadoop jar pairs_fn_agg.jar PairsLocalAggFunction \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1e_pairs_fn_d1 \
+    1 /user/hadoop/top50words.txt
+
+# Stripes — Map-Class aggregation
+hadoop jar stripes_class_agg.jar StripesLocalAggClass \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1e_stripes_class_d1 \
+    1 /user/hadoop/top50words.txt
+
+# Stripes — Map-Function aggregation
+hadoop jar stripes_fn_agg.jar StripesLocalAggFunction \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1e_stripes_fn_d1 \
+    1 /user/hadoop/top50words.txt
+
+EXPECTED PERFORMANCE COMPARISON:
+---------------------------------
+For runtime comparison, record wall-clock time (or Hadoop job elapsed time):
+
+Approach                  | d=1 | d=2 | d=3 | d=4
+--------------------------|-----|-----|-----|-----
+Pairs (basic combiner)    |     |     |     |
+Pairs Map-Class Agg       |     |     |     |
+Pairs Map-Function Agg    |     |     |     |
+Stripes (basic combiner)  |     |     |     |
+Stripes Map-Class Agg     |     |     |     |
+Stripes Map-Function Agg  |     |     |     |
+
+Expected ranking (fastest → slowest):
+  Map-Class Agg > Map-Function Agg > External Combiner (basic)
+  
+  Stripes generally faster than Pairs at large d due to fewer emitted keys.
+=====================================================================

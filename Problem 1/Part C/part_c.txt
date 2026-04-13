@@ -1,0 +1,66 @@
+=====================================================================
+Problem 1c: Co-occurring Word Matrix — STRIPES Approach
+=====================================================================
+
+PROGRAM LOGIC:
+--------------
+Builds a co-occurrence matrix for the top-50 frequent words using the
+Stripes approach. For each pivot word w_i, a stripe (associative array)
+mapping neighbor words to co-occurrence counts is emitted as one record.
+
+- Mapper setup: Loads top50words.txt from distributed cache.
+- Mapper map(): Extracts top-50 words from each line (in order).
+  For each word w_i, builds a MapWritable stripe {w_j -> count}
+  for all w_j within distance d, then emits (w_i, stripe).
+- Combiner: Merges stripes locally (sums counts for matching keys)
+  — reduces shuffle data compared to no combiner.
+- Reducer: Merges all incoming stripes for each pivot word w_i,
+  then outputs (w_i, {w_j: count, ...}).
+
+KEY DIFFERENCE vs PAIRS:
+  - Stripes emits fewer records to shuffle (one per pivot per line vs.
+    one per pair), but each record is larger (a MapWritable).
+  - Combiner is more effective for Stripes because stripe merging is
+    always associative and commutative.
+
+COMPILATION:
+------------
+cd problem1/
+mkdir -p classes
+javac -cp $(hadoop classpath) -d classes StripesCooccurrence.java
+jar -cvf stripescooccurrence.jar -C classes/ .
+
+STEPS TO RUN (for each d in {1, 2, 3, 4}):
+--------------------------------------------
+hadoop jar stripescooccurrence.jar StripesCooccurrence \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1c_d1 \
+    1 \
+    /user/hadoop/top50words.txt
+
+hadoop jar stripescooccurrence.jar StripesCooccurrence \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1c_d2 \
+    2 \
+    /user/hadoop/top50words.txt
+
+hadoop jar stripescooccurrence.jar StripesCooccurrence \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1c_d3 \
+    3 \
+    /user/hadoop/top50words.txt
+
+hadoop jar stripescooccurrence.jar StripesCooccurrence \
+    /user/hadoop/wikipedia/input \
+    /user/hadoop/output_1c_d4 \
+    4 \
+    /user/hadoop/top50words.txt
+
+OUTPUT FORMAT:
+--------------
+Each line: PIVOT_WORD<TAB>{neighbor1:count1, neighbor2:count2, ...}
+
+RUNTIME RECORDING:
+------------------
+Use time or Hadoop job counters. Compare with Part (b) for same d values.
+=====================================================================

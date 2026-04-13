@@ -1,0 +1,7 @@
+========================================
+Running Class: StripesLocalAggClass
+========================================
+Total runtime for d=1: 261630 ms (261.63 seconds)
+Total runtime for d=2: 294378 ms (294.378 seconds)
+Total runtime for d=3: 251821 ms (251.821 seconds)
+Total runtime for d=4: 364660 ms (364.66 seconds)
